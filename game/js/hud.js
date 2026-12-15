@@ -1,0 +1,73 @@
+// HUD and screen rendering: counters, dots, timer bar, markers, scene
+// cards and the completion card. Everything the player reads at a glance.
+
+import { formatClock, isLowTime } from './clock.js';
+import { remainingCount, starsFor, summaryLine } from './session.js';
+
+export function showScreen(name) {
+  for (const id of ['screen-title', 'screen-play', 'screen-complete']) {
+    document.getElementById(id).classList.toggle('hidden', id !== name);
+  }
+}
+
+export function renderSceneCards(container, scenes, previewFor, onPick) {
+  container.innerHTML = '';
+  for (const scene of scenes) {
+    const card = document.createElement('button');
+    card.className = 'scene-card';
+    card.dataset.scene = scene.key;
+    card.innerHTML = `<span class="scene-thumb">${previewFor(scene)}</span>`
+      + `<span class="scene-name">${scene.title}</span>`
+      + `<span class="scene-tag">${scene.tagline}</span>`;
+    card.addEventListener('click', () => onPick(scene.key));
+    container.appendChild(card);
+  }
+}
+
+export function renderHud(session) {
+  const found = session.foundKeys.size;
+  const total = session.spots.length;
+  document.getElementById('hud-scene-name').textContent = session.scene.title;
+  const foundEl = document.getElementById('hud-found-count');
+  foundEl.textContent = `${found} of ${total}`;
+  foundEl.setAttribute('aria-label', `${found} of ${total} differences found`);
+  document.getElementById('hud-left-count').textContent = `${remainingCount(session)} left`;
+  document.getElementById('hud-score-value').textContent = String(session.score);
+  document.getElementById('hint-count').textContent = `(${session.hintsLeft})`;
+  const dots = document.getElementById('hud-dots');
+  dots.innerHTML = session.spots
+    .map((entry) => `<span class="dot${session.foundKeys.has(entry.key) ? ' dot-found' : ''}"></span>`)
+    .join('');
+  const streakEl = document.getElementById('streak-text');
+  streakEl.textContent = session.streak >= 2 ? `Streak x${session.streak}!` : '';
+  renderTimer(session);
+}
+
+export function renderTimer(session) {
+  const fraction = Math.max(0, session.secondsLeft / session.difficulty.seconds);
+  const bar = document.getElementById('timer-bar');
+  bar.style.width = `${fraction * 100}%`;
+  bar.classList.toggle('timer-low', isLowTime(session));
+  document.getElementById('timer-text').textContent = formatClock(session.secondsLeft);
+}
+
+export function setStatus(message) {
+  document.getElementById('status').textContent = message;
+}
+
+export function renderComplete(session) {
+  const stars = starsFor(session);
+  document.getElementById('complete-title').textContent = session.won
+    ? 'Scene complete!'
+    : 'Out of time';
+  document.getElementById('complete-stars').innerHTML = [1, 2, 3]
+    .map((n) => `<span class="star${n <= stars ? ' star-on' : ''}">★</span>`)
+    .join('');
+  document.getElementById('complete-summary').textContent = summaryLine(session);
+  const labels = session.spots
+    .filter((entry) => session.foundKeys.has(entry.key))
+    .map((entry) => entry.label);
+  document.getElementById('complete-found').textContent = labels.length
+    ? `You spotted: ${labels.join('; ')}.`
+    : 'No differences found this time — the postcards win this round.';
+}
