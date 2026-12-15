@@ -7,7 +7,8 @@ import { createSession, guessAt, tickDown, useHint } from './session.js';
 import { createClock } from './clock.js';
 import { createToneEngine } from './tones.js';
 import { createKeyboardRing, panelPoint } from './pointer.js';
-import { renderComplete, renderHud, renderSceneCards, renderTimer, setStatus, showScreen } from './hud.js';
+import { renderComplete, renderFoundChips, renderHud, renderSceneCards, renderTimer, setStatus, showScreen } from './hud.js';
+import { starsFor } from './session.js';
 
 const tones = createToneEngine();
 const ringControl = createKeyboardRing(200, 150);
@@ -15,6 +16,50 @@ let session = null;
 let chosenDifficulty = 'medium';
 let zoomOn = false;
 let lastWholeSecond = -1;
+
+// Best score per scene, kept on this device so the scene cards can show
+// progress across visits. Storage failures (private mode) just mean the
+// cards read "Not played yet".
+const BEST_KEY = 'double-take-best-v1';
+function loadBest() {
+  try {
+    return JSON.parse(window.localStorage.getItem(BEST_KEY) || '{}');
+  } catch {
+    return {};
+  }
+}
+function bestForScene(sceneKey) {
+  const all = loadBest();
+  let best = null;
+  for (const difficultyKey of ['easy', 'medium', 'hard']) {
+    const entry = all[`${sceneKey}:${difficultyKey}`];
+    if (entry && (!best || entry.score > best.score)) best = entry;
+  }
+  return best;
+}
+function saveBest(finished) {
+  if (!finished.won) return;
+  try {
+    const all = loadBest();
+    const key = `${finished.scene.key}:${finished.difficulty.key}`;
+    const stars = starsFor(finished);
+    if (!all[key] || finished.score > all[key].score) {
+      all[key] = { score: finished.score, stars };
+      window.localStorage.setItem(BEST_KEY, JSON.stringify(all));
+    }
+  } catch {
+    // Progress display is a nicety, never a blocker.
+  }
+}
+function paintSceneCards() {
+  renderSceneCards(
+    document.getElementById('scene-cards'),
+    SCENE_LIST,
+    (scene) => buildMiniSvg(scene),
+    (sceneKey) => startRound(sceneKey),
+    bestForScene,
+  );
+}
 
 const leftFrame = document.querySelector('#panel-left .panel-frame');
 const rightFrame = document.querySelector('#panel-right .panel-frame');
@@ -71,6 +116,7 @@ function applyGuess(x, y) {
   if (result.kind === 'found') {
     tones.playFind(result.streak);
     paintOverlays();
+    renderFoundChips(session);
     setStatus(`Found it — ${result.spot.label}. +${result.gained} points.`);
   } else if (result.kind === 'miss') {
     tones.playMiss();
@@ -83,6 +129,7 @@ function applyGuess(x, y) {
 
 function finishRound() {
   clock.stop();
+  saveBest(session);
   if (session.won) tones.playWin();
   else tones.playLose();
   paintOverlays();
@@ -101,6 +148,7 @@ function startRound(sceneKey, difficultyKey) {
   lastWholeSecond = -1;
   paintPanels();
   renderHud(session);
+  renderFoundChips(session);
   showScreen('screen-play');
   setStatus(`Find ${session.spots.length} differences in ${session.scene.title}. Click either picture.`);
   clock.start();
@@ -164,6 +212,7 @@ function wireControls() {
   });
   document.getElementById('btn-scenes').addEventListener('click', () => {
     clock.stop();
+    paintSceneCards();
     showScreen('screen-title');
   });
   document.getElementById('btn-zoom').addEventListener('click', (event) => {
@@ -186,7 +235,10 @@ function wireControls() {
   document.getElementById('btn-replay').addEventListener('click', () => {
     startRound(session.scene.key, session.difficulty.key);
   });
-  document.getElementById('btn-complete-scenes').addEventListener('click', () => showScreen('screen-title'));
+  document.getElementById('btn-complete-scenes').addEventListener('click', () => {
+    paintSceneCards();
+    showScreen('screen-title');
+  });
   document.addEventListener('keydown', (event) => {
     if (!session || session.finished) return;
     if (document.getElementById('screen-play').classList.contains('hidden')) return;
@@ -198,12 +250,7 @@ function wireControls() {
   });
 }
 
-renderSceneCards(
-  document.getElementById('scene-cards'),
-  SCENE_LIST,
-  (scene) => buildMiniSvg(scene),
-  (sceneKey) => startRound(sceneKey),
-);
+paintSceneCards();
 wirePanels();
 wireControls();
 showScreen('screen-title');

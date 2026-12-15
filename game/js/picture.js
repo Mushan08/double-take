@@ -30,7 +30,7 @@ export function buildPanelSvg(scene, side, spotsInPlay) {
 export function buildMiniSvg(scene) {
   const fragments = scene.spots.map((entry) => entry.left).join('');
   const gid = `sky-${scene.key}-mini`;
-  return `<svg viewBox="0 0 ${CANVAS_W} ${CANVAS_H}" aria-hidden="true">`
+  return `<svg viewBox="0 0 ${CANVAS_W} ${CANVAS_H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">`
     + gradientDefs(scene, 'mini')
     + `<rect x="0" y="0" width="${CANVAS_W}" height="${CANVAS_H}" fill="url(#${gid})"/>`
     + scene.backdrop

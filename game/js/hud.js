@@ -10,18 +10,36 @@ export function showScreen(name) {
   }
 }
 
-export function renderSceneCards(container, scenes, previewFor, onPick) {
+export function renderSceneCards(container, scenes, previewFor, onPick, bestFor) {
   container.innerHTML = '';
   for (const scene of scenes) {
     const card = document.createElement('button');
     card.className = 'scene-card';
     card.dataset.scene = scene.key;
+    const best = bestFor ? bestFor(scene.key) : null;
+    const meta = best
+      ? `9 differences · Best ${best.score} · ${'★'.repeat(best.stars)}${'☆'.repeat(3 - best.stars)}`
+      : '9 differences · Not played yet';
     card.innerHTML = `<span class="scene-thumb">${previewFor(scene)}</span>`
       + `<span class="scene-name">${scene.title}</span>`
-      + `<span class="scene-tag">${scene.tagline}</span>`;
+      + `<span class="scene-tag">${scene.tagline}</span>`
+      + `<span class="scene-meta">${meta}</span>`;
     card.addEventListener('click', () => onPick(scene.key));
     container.appendChild(card);
   }
+}
+
+export function renderFoundChips(session) {
+  const box = document.getElementById('found-chips');
+  if (!box) return;
+  const found = session.spots.filter((entry) => session.foundKeys.has(entry.key));
+  if (found.length === 0) {
+    box.innerHTML = `<span class="chip chip-empty">Nothing found yet — ${session.spots.length} differences hiding.</span>`;
+    return;
+  }
+  box.innerHTML = found
+    .map((entry) => `<span class="chip">✓ ${entry.label}</span>`)
+    .join('');
 }
 
 export function renderHud(session) {
