@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Double Take: a spot-the-difference game with four hand-drawn scenes, streak scoring, hints, a zoom lens and keyboard play.">
+<meta name="description" content="Double Take: a spot-the-difference game with six hand-drawn scenes, streak scoring, hints, a zoom lens, keyboard play and per-scene best scores.">
 <title>Double Take — Spot the Difference</title>
 <link rel="stylesheet" href="./style.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='11' cy='16' r='8' fill='none' stroke='%23e4572e' stroke-width='4'/%3E%3Ccircle cx='23' cy='16' r='8' fill='none' stroke='%23177e89' stroke-width='4'/%3E%3C/svg%3E">
@@ -44,9 +44,9 @@
   <main id="stage">
     <section id="screen-title" class="screen">
       <h2 class="screen-title">Two postcards. A handful of lies.</h2>
-      <p class="screen-lede">Each pair of pictures looks identical — until it doesn't.
-        Find every difference before the clock runs out. Click either picture to mark a spot;
-        a wrong click costs 3 seconds.</p>
+      <p class="screen-lede">Six postcard pairs, each hiding nine quiet lies. Each pair of pictures
+        looks identical — until it doesn't. Find every difference before the clock runs out.
+        Click either picture to mark a spot; a wrong click costs 3 seconds.</p>
       <div id="difficulty-row" role="radiogroup" aria-label="Difficulty">
         <button class="diff-btn" data-difficulty="easy" role="radio" aria-checked="false">Easy · 5 spots</button>
         <button class="diff-btn selected" data-difficulty="medium" role="radio" aria-checked="true">Medium · 7 spots</button>
@@ -75,6 +75,7 @@
         <button id="btn-sound" class="ctl-btn" aria-pressed="true">Sound on</button>
         <span id="streak-text" role="status"></span>
       </div>
+      <div id="found-chips" aria-label="Differences found so far"></div>
     </section>
 
     <section id="screen-complete" class="screen hidden">
