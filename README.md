@@ -1,8 +1,8 @@
 # Double Take — Spot the Difference
 
-[![make.fun bounty](https://img.shields.io/badge/make.fun-bounty-blue)](https://make.fun/bounty/best-spot-the-difference-game-20261215-0400)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![Static game](https://img.shields.io/badge/game-static%20HTML-orange)](game/index.html)
+[![make.fun · best-spot-the-difference-game-20261215-0400](https://make.fun/badge/best-spot-the-difference-game-20261215-0400.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261215-0400?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261215-0400)
+[![rank](https://make.fun/badge/best-spot-the-difference-game-20261215-0400/Mushan08/double-take/rank.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261215-0400/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261215-0400)
+[![reward](https://make.fun/badge/best-spot-the-difference-game-20261215-0400/Mushan08/double-take/reward.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261215-0400?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261215-0400)
 
 A spot-the-difference game with four hand-drawn SVG scenes (Quay at Sunrise,
 Pine Camp, Morning Market, Reef Tank). Each scene hides 9 differences across
