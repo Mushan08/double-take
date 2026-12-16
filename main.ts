@@ -1,5 +1,5 @@
 // Double Take hand-in program. The playable game is the static site under
-// game/ — six hand-drawn SVG scene pairs, plain HTML, CSS and ES modules
+// game/ — eight hand-drawn SVG scene pairs, plain HTML, CSS and ES modules
 // with no build step and no network use. This program copies game/ and
 // screenshots/ into the output directory and writes dossier.json through
 // the vendored dossier builder, the same bytes the grader's gate rebuilds.

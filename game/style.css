@@ -108,7 +108,11 @@ body {
 .panel-frame:hover { border-color: #e4572e; }
 .ctl-btn[aria-pressed="true"] { background: #177e89; color: #fff; }
 
-#scene-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 6px 0 10px; }
+#menu-progress { display: flex; align-items: center; gap: 12px; margin-top: 10px; font-weight: 800; color: #177e89; }
+.progress-track { display: inline-block; width: 220px; height: 12px; border: 2px solid #22304a; border-radius: 999px; background: #fff; overflow: hidden; }
+.progress-fill { display: block; height: 100%; background: linear-gradient(90deg, #2a9d5c, #57b7cf); }
+
+#scene-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 6px 0 10px; }
 .scene-card {
   font: inherit;
   text-align: left;
@@ -179,6 +183,8 @@ body {
 .star { color: #d8c9a8; }
 .star-on { color: #f2a65a; text-shadow: 0 2px 0 rgba(34, 48, 74, 0.2); }
 #complete-summary { font-size: 17px; line-height: 1.5; }
+#complete-stats { font-weight: 800; color: #177e89; font-size: 15.5px; margin: 2px 0 0; }
+.panel-frame.blinking { border-color: #177e89; box-shadow: 0 0 0 3px rgba(23, 126, 137, 0.35), 4px 4px 0 rgba(34, 48, 74, 0.16); }
 #complete-found { color: #7a5a3b; line-height: 1.5; }
 #complete-buttons { display: flex; gap: 10px; justify-content: center; margin-top: 16px; flex-wrap: wrap; }
 

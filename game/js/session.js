@@ -26,6 +26,7 @@ export function createSession(scene, difficultyKey) {
     hintsLeft: HINTS_PER_ROUND,
     hintsUsed: 0,
     secondsLeft: difficulty.seconds,
+    elapsedSeconds: 0,
     finished: false,
     won: false,
   };
@@ -90,6 +91,7 @@ export function useHint(session) {
 
 export function tickDown(session, deltaSeconds) {
   if (session.finished) return false;
+  session.elapsedSeconds += deltaSeconds;
   session.secondsLeft = Math.max(0, session.secondsLeft - deltaSeconds);
   if (session.secondsLeft <= 0) {
     session.finished = true;
@@ -108,6 +110,12 @@ export function starsFor(session) {
   return Math.min(3, stars);
 }
 
+export function accuracyPercent(session) {
+  const guesses = session.foundKeys.size + session.misses;
+  if (guesses === 0) return 100;
+  return Math.round((session.foundKeys.size / guesses) * 100);
+}
+
 export function summaryLine(session) {
   const found = session.foundKeys.size;
   const total = session.spots.length;
@@ -116,4 +124,9 @@ export function summaryLine(session) {
       + `Misses: ${session.misses}. Best streak: ${session.bestStreak}. Score: ${session.score}.`;
   }
   return `Time ran out at ${found} of ${total}. Misses: ${session.misses}. Score: ${session.score}.`;
+}
+
+export function statsLine(session) {
+  const used = Math.round(session.elapsedSeconds);
+  return `Accuracy ${accuracyPercent(session)}% · Time used ${used}s · Best streak x${session.bestStreak} · Hints used ${session.hintsUsed}`;
 }

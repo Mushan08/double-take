@@ -4,19 +4,22 @@
 [![rank](https://make.fun/badge/best-spot-the-difference-game-20261215-0400/Mushan08/double-take/rank.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261215-0400/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261215-0400)
 [![reward](https://make.fun/badge/best-spot-the-difference-game-20261215-0400/Mushan08/double-take/reward.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261215-0400?utm_source=github&utm_medium=readme&utm_campaign=best-spot-the-difference-game-20261215-0400)
 
-A spot-the-difference game with six hand-drawn SVG scenes (Quay at Sunrise,
-Pine Camp, Morning Market, Reef Tank, Snowy Village, Desert Oasis) — 54
-differences in all. Each scene hides 9 differences across three difficulty
-ranks — Easy plays 5, Medium 7, Hard all 9. Differences mix color swaps,
-vanished props, count changes, size changes and small shifts, so the hunt
-stays fresh scene after scene.
+A spot-the-difference game with eight hand-drawn SVG scenes (Quay at Sunrise,
+Pine Camp, Morning Market, Reef Tank, Snowy Village, Desert Oasis, Autumn
+Orchard, City Rooftops) — 72 differences in all. Each scene hides 9
+differences across three difficulty ranks — Easy plays 5, Medium 7, Hard
+all 9. Differences mix color swaps, vanished props, count changes, size
+changes and small shifts, so the hunt stays fresh scene after scene.
 
 Features: click-to-mark on either panel, streak bonus scoring, a 3-second
-penalty for wrong clicks, 3 hints per round, a zoom lens, a keyboard ring
-(arrows + Enter), synthesized WebAudio sounds, a draining timer bar that
-pulses under pressure, a live list naming everything found so far,
+penalty for wrong clicks, 3 hints per round, a zoom lens, Blink compare
+(the right picture flickers against the original so changes pulse), a
+keyboard ring (arrows + Enter, H hint, Z zoom, B blink), synthesized
+WebAudio sounds, a draining timer bar that pulses under pressure, a live
+list naming everything found so far, an overall progress tracker and
 per-scene best scores and stars kept between visits, and a star-rated
-finish card that names everything you spotted.
+finish card with accuracy, time used, best streak and everything you
+spotted.
 
 ## Difficulties
 

@@ -7,14 +7,17 @@ import { createSession, guessAt, tickDown, useHint } from './session.js';
 import { createClock } from './clock.js';
 import { createToneEngine } from './tones.js';
 import { createKeyboardRing, panelPoint } from './pointer.js';
-import { renderComplete, renderFoundChips, renderHud, renderSceneCards, renderTimer, setStatus, showScreen } from './hud.js';
-import { starsFor } from './session.js';
+import { renderComplete, renderFoundChips, renderHud, renderProgress, renderSceneCards, renderTimer, setStatus, showScreen } from './hud.js';
+import { accuracyPercent, starsFor } from './session.js';
 
 const tones = createToneEngine();
 const ringControl = createKeyboardRing(200, 150);
 let session = null;
 let chosenDifficulty = 'medium';
 let zoomOn = false;
+let blinkOn = false;
+let blinkTimer = null;
+let blinkShowsOriginal = false;
 let lastWholeSecond = -1;
 
 // Best score per scene, kept on this device so the scene cards can show
@@ -59,6 +62,7 @@ function paintSceneCards() {
     (sceneKey) => startRound(sceneKey),
     bestForScene,
   );
+  renderProgress(document.getElementById('menu-progress'), SCENE_LIST, bestForScene);
 }
 
 const leftFrame = document.querySelector('#panel-left .panel-frame');
@@ -89,6 +93,39 @@ function paintPanels() {
   rightFrame.innerHTML = buildPanelSvg(session.scene, 'right', session.spots)
     + '<div class="overlay-slot"></div>';
   paintOverlays();
+}
+
+// Blink compare: flicker the right picture between its changed rendering
+// and the original one, so every unfound difference pulses in place.
+function paintBlinkFrame() {
+  if (!session) return;
+  const side = blinkShowsOriginal ? 'left' : 'right';
+  rightFrame.innerHTML = buildPanelSvg(session.scene, side, session.spots)
+    + '<div class="overlay-slot"></div>';
+  paintOverlays();
+}
+
+function setBlink(on) {
+  blinkOn = on;
+  const button = document.getElementById('btn-blink');
+  button.setAttribute('aria-pressed', String(on));
+  rightFrame.classList.toggle('blinking', on);
+  if (blinkTimer) {
+    clearInterval(blinkTimer);
+    blinkTimer = null;
+  }
+  if (on && session && !session.finished) {
+    blinkShowsOriginal = false;
+    blinkTimer = setInterval(() => {
+      blinkShowsOriginal = !blinkShowsOriginal;
+      paintBlinkFrame();
+    }, 550);
+    setStatus('Blink compare on — watch the right picture flicker; changes pulse.');
+  } else {
+    blinkShowsOriginal = false;
+    if (session) paintBlinkFrame();
+    if (!on) setStatus('Blink compare off.');
+  }
 }
 
 function paintOverlays(extraLeft = '', extraRight = '') {
@@ -128,6 +165,7 @@ function applyGuess(x, y) {
 }
 
 function finishRound() {
+  if (blinkOn) setBlink(false);
   clock.stop();
   saveBest(session);
   if (session.won) tones.playWin();
@@ -140,6 +178,7 @@ function finishRound() {
 }
 
 function startRound(sceneKey, difficultyKey) {
+  if (blinkOn) setBlink(false);
   session = createSession(sceneByKey(sceneKey), difficultyKey || chosenDifficulty);
   tones.playSelect();
   ringControl.ring.visible = false;
@@ -211,9 +250,13 @@ function wireControls() {
     if (session) startRound(session.scene.key, session.difficulty.key);
   });
   document.getElementById('btn-scenes').addEventListener('click', () => {
+    if (blinkOn) setBlink(false);
     clock.stop();
     paintSceneCards();
     showScreen('screen-title');
+  });
+  document.getElementById('btn-blink').addEventListener('click', () => {
+    setBlink(!blinkOn);
   });
   document.getElementById('btn-zoom').addEventListener('click', (event) => {
     zoomOn = !zoomOn;
@@ -247,6 +290,7 @@ function wireControls() {
     else if (action === 'guess') applyGuess(ringControl.ring.x, ringControl.ring.y);
     else if (event.key === 'h' || event.key === 'H') askHint();
     else if (event.key === 'z' || event.key === 'Z') document.getElementById('btn-zoom').click();
+    else if (event.key === 'b' || event.key === 'B') setBlink(!blinkOn);
   });
 }
 
@@ -261,6 +305,8 @@ window.__doubleTake = {
   start: (sceneKey, difficultyKey) => startRound(sceneKey, difficultyKey),
   guess: (x, y) => applyGuess(x, y),
   hint: () => askHint(),
+  blink: (on) => setBlink(on),
+  blinkState: () => ({ on: blinkOn, showsOriginal: blinkShowsOriginal }),
   findByKey: (key) => {
     const entry = session.spots.find((candidate) => candidate.key === key);
     if (entry) applyGuess(entry.x, entry.y);
@@ -272,6 +318,8 @@ window.__doubleTake = {
     total: session.spots.length,
     score: session.score,
     misses: session.misses,
+    accuracy: accuracyPercent(session),
+    bestStreak: session.bestStreak,
     finished: session.finished,
     won: session.won,
   }),
