@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Double Take: a spot-the-difference game with six hand-drawn scenes, streak scoring, hints, a zoom lens, keyboard play and per-scene best scores.">
+<meta name="description" content="Double Take: a spot-the-difference game with eight hand-drawn scenes, streak scoring, hints, a zoom lens, blink comparison, keyboard play and per-scene best scores.">
 <title>Double Take — Spot the Difference</title>
 <link rel="stylesheet" href="./style.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='11' cy='16' r='8' fill='none' stroke='%23e4572e' stroke-width='4'/%3E%3Ccircle cx='23' cy='16' r='8' fill='none' stroke='%23177e89' stroke-width='4'/%3E%3C/svg%3E">
@@ -44,16 +44,18 @@
   <main id="stage">
     <section id="screen-title" class="screen">
       <h2 class="screen-title">Two postcards. A handful of lies.</h2>
-      <p class="screen-lede">Six postcard pairs, each hiding nine quiet lies. Each pair of pictures
-        looks identical — until it doesn't. Find every difference before the clock runs out.
-        Click either picture to mark a spot; a wrong click costs 3 seconds.</p>
+      <p class="screen-lede">Eight postcard pairs, each hiding nine quiet lies — 72 differences in all.
+        Each pair of pictures looks identical — until it doesn't. Find every difference before the
+        clock runs out. Click either picture to mark a spot; a wrong click costs 3 seconds.
+        Stuck? Flick on Blink mode and watch the changes flash.</p>
+      <div id="menu-progress" aria-label="Overall progress"></div>
       <div id="difficulty-row" role="radiogroup" aria-label="Difficulty">
         <button class="diff-btn" data-difficulty="easy" role="radio" aria-checked="false">Easy · 5 spots</button>
         <button class="diff-btn selected" data-difficulty="medium" role="radio" aria-checked="true">Medium · 7 spots</button>
         <button class="diff-btn" data-difficulty="hard" role="radio" aria-checked="false">Hard · 9 spots</button>
       </div>
       <div id="scene-cards"></div>
-      <p class="screen-foot">Keys: arrows move the ring, Enter marks, H hint, Z zoom lens. Streaks earn bonus points.</p>
+      <p class="screen-foot">Keys: arrows move the ring, Enter marks, H hint, Z zoom lens, B blink compare. Streaks earn bonus points.</p>
     </section>
 
     <section id="screen-play" class="screen hidden">
@@ -70,6 +72,7 @@
       <div id="play-controls">
         <button id="btn-hint" class="ctl-btn">Hint <span id="hint-count">(3)</span></button>
         <button id="btn-zoom" class="ctl-btn" aria-pressed="false">Zoom lens</button>
+        <button id="btn-blink" class="ctl-btn" aria-pressed="false">Blink compare</button>
         <button id="btn-restart" class="ctl-btn">Restart</button>
         <button id="btn-scenes" class="ctl-btn">Scenes</button>
         <button id="btn-sound" class="ctl-btn" aria-pressed="true">Sound on</button>
@@ -83,6 +86,7 @@
         <h2 id="complete-title">Scene complete!</h2>
         <div id="complete-stars" aria-label="Stars earned"></div>
         <p id="complete-summary"></p>
+        <p id="complete-stats"></p>
         <p id="complete-found"></p>
         <div id="complete-buttons">
           <button id="btn-next" class="ctl-btn primary">Next scene</button>
