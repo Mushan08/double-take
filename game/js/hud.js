@@ -2,7 +2,7 @@
 // cards and the completion card. Everything the player reads at a glance.
 
 import { formatClock, isLowTime } from './clock.js';
-import { remainingCount, starsFor, summaryLine } from './session.js';
+import { remainingCount, starsFor, statsLine, summaryLine } from './session.js';
 
 export function showScreen(name) {
   for (const id of ['screen-title', 'screen-play', 'screen-complete']) {
@@ -27,6 +27,22 @@ export function renderSceneCards(container, scenes, previewFor, onPick, bestFor)
     card.addEventListener('click', () => onPick(scene.key));
     container.appendChild(card);
   }
+}
+
+export function renderProgress(container, scenes, bestFor) {
+  if (!container) return;
+  let completed = 0;
+  let stars = 0;
+  for (const scene of scenes) {
+    const best = bestFor ? bestFor(scene.key) : null;
+    if (best) {
+      completed += 1;
+      stars += best.stars;
+    }
+  }
+  const pct = Math.round((completed / scenes.length) * 100);
+  container.innerHTML = `<span class="progress-text">Progress: ${completed} of ${scenes.length} scenes completed · ${stars}★ earned</span>`
+    + `<span class="progress-track"><span class="progress-fill" style="width:${pct}%"></span></span>`;
 }
 
 export function renderFoundChips(session) {
@@ -82,6 +98,7 @@ export function renderComplete(session) {
     .map((n) => `<span class="star${n <= stars ? ' star-on' : ''}">★</span>`)
     .join('');
   document.getElementById('complete-summary').textContent = summaryLine(session);
+  document.getElementById('complete-stats').textContent = statsLine(session);
   const labels = session.spots
     .filter((entry) => session.foundKeys.has(entry.key))
     .map((entry) => entry.label);

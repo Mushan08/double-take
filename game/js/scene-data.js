@@ -1,4 +1,4 @@
-// Scene catalogue for Double Take. Six hand-drawn postcard pairs, every
+// Scene catalogue for Double Take. Eight hand-drawn postcard pairs, every
 // scene on a 400x300 canvas. A scene carries one shared backdrop plus nine
 // "spots": places where the right-hand picture quietly disagrees with the
 // left one (a color swap, a vanished prop, a count change, a size change,
@@ -346,7 +346,103 @@ const DESERT = {
   ],
 };
 
-export const SCENE_LIST = [HARBOR, FOREST, MARKET, AQUARIUM, SNOW, DESERT];
+const ORCHARD = {
+  key: 'orchard',
+  title: 'Autumn Orchard',
+  tagline: 'Apples, ladders and one bold crow.',
+  sky: ['#ffd9a0', '#f7b267'],
+  backdrop: [
+    '<path d="M0 210 Q120 188 240 204 Q330 216 400 202 L400 300 L0 300 Z" fill="#b5763a"/>',
+    '<path d="M0 252 Q140 236 260 250 Q340 260 400 250 L400 300 L0 300 Z" fill="#9a6130"/>',
+    '<g transform="translate(70 190)"><path d="M-6 40 L-3 -18 L3 -18 L6 40 Z" fill="#6b4630"/><path d="M-3 -6 Q-22 -18 -30 -32 M3 -10 Q20 -22 28 -36" fill="none" stroke="#6b4630" stroke-width="5" stroke-linecap="round"/></g>',
+    '<g transform="translate(200 196)"><path d="M-6 38 L-3 -14 L3 -14 L6 38 Z" fill="#6b4630"/><path d="M-3 -4 Q-20 -16 -28 -30 M3 -8 Q18 -20 26 -32" fill="none" stroke="#6b4630" stroke-width="5" stroke-linecap="round"/></g>',
+    '<g transform="translate(330 190)"><path d="M-6 40 L-3 -18 L3 -18 L6 40 Z" fill="#6b4630"/><path d="M-3 -6 Q-22 -18 -30 -32 M3 -10 Q20 -22 28 -36" fill="none" stroke="#6b4630" stroke-width="5" stroke-linecap="round"/></g>',
+    '<path d="M0 232 h400" stroke="#7a4a3a" stroke-width="4"/><path d="M36 232 v-14 M110 232 v-14 M184 232 v-14 M258 232 v-14 M332 232 v-14" stroke="#7a4a3a" stroke-width="4" stroke-linecap="round"/>',
+    '<circle cx="118" cy="128" r="5" fill="#d64545"/><circle cx="138" cy="142" r="5" fill="#e4572e"/><circle cx="262" cy="132" r="5" fill="#d64545"/><circle cx="282" cy="146" r="5" fill="#e4572e"/>',
+    '<circle cx="96" cy="270" r="4" fill="#d64545"/><circle cx="300" cy="272" r="4" fill="#e4572e"/><circle cx="150" cy="282" r="4" fill="#d64545"/>',
+    '<path d="M24 282 q14 -6 28 0 M352 284 q14 -6 28 0" fill="none" stroke="#7a4a3a" stroke-width="2.6" stroke-linecap="round"/>',
+    '<circle cx="140" cy="40" r="2" fill="#fff3d6"/><circle cx="268" cy="30" r="2" fill="#fff3d6"/>',
+  ].join(''),
+  spots: [
+    spot('leafcluster', 70, 60, 1, 'a leaf cluster turned red',
+      '<g transform="translate(70 62)"><circle cx="-16" cy="4" r="15" fill="#d98a3a"/><circle cx="14" cy="2" r="16" fill="#c9762e"/><circle cx="0" cy="-12" r="17" fill="#e0a458"/><circle cx="-4" cy="8" r="13" fill="#d98a3a"/></g>',
+      '<g transform="translate(70 62)"><circle cx="-16" cy="4" r="15" fill="#d98a3a"/><circle cx="14" cy="2" r="16" fill="#c9762e"/><circle cx="0" cy="-12" r="17" fill="#c93b3b"/><circle cx="-4" cy="8" r="13" fill="#d98a3a"/></g>'),
+    spot('crow', 200, 60, 3, 'the crow lost a feather',
+      '<g transform="translate(200 62)"><path d="M-26 12 Q0 4 26 10" fill="none" stroke="#6b4630" stroke-width="4" stroke-linecap="round"/><ellipse cx="-2" cy="-2" rx="14" ry="9" fill="#33334a"/><circle cx="10" cy="-8" r="6.4" fill="#33334a"/><path d="M16 -8 l8 1.6 l-8 2 Z" fill="#f2a65a"/><circle cx="11" cy="-9" r="1.4" fill="#ffd166"/><path d="M-15 -2 L-26 -8 M-15 1 L-27 0 M-14 4 L-24 9" stroke="#33334a" stroke-width="3.4" stroke-linecap="round"/></g>',
+      '<g transform="translate(200 62)"><path d="M-26 12 Q0 4 26 10" fill="none" stroke="#6b4630" stroke-width="4" stroke-linecap="round"/><ellipse cx="-2" cy="-2" rx="14" ry="9" fill="#33334a"/><circle cx="10" cy="-8" r="6.4" fill="#33334a"/><path d="M16 -8 l8 1.6 l-8 2 Z" fill="#f2a65a"/><circle cx="11" cy="-9" r="1.4" fill="#ffd166"/><path d="M-15 -2 L-26 -8 M-15 1 L-27 0" stroke="#33334a" stroke-width="3.4" stroke-linecap="round"/></g>'),
+    spot('latesun', 330, 60, 1, 'the late sun cooled down',
+      '<circle cx="330" cy="60" r="26" fill="rgba(255,223,107,0.35)"/><circle cx="330" cy="60" r="16" fill="#ffdf6b"/>',
+      '<circle cx="330" cy="60" r="26" fill="rgba(244,162,89,0.32)"/><circle cx="330" cy="60" r="16" fill="#f4a259"/>'),
+    spot('goldapple', 70, 150, 1, 'an apple turned gold',
+      '<g transform="translate(70 150)"><circle cx="-14" cy="-6" r="8" fill="#d64545"/><circle cx="8" cy="-14" r="8" fill="#e4572e"/><circle cx="16" cy="6" r="8" fill="#d64545"/><circle cx="-6" cy="12" r="8" fill="#c93b3b"/><path d="M8 -22 q2 -5 7 -6" fill="none" stroke="#6b4630" stroke-width="2.4" stroke-linecap="round"/></g>',
+      '<g transform="translate(70 150)"><circle cx="-14" cy="-6" r="8" fill="#d64545"/><circle cx="8" cy="-14" r="8" fill="#ffd166"/><circle cx="16" cy="6" r="8" fill="#d64545"/><circle cx="-6" cy="12" r="8" fill="#c93b3b"/><path d="M8 -22 q2 -5 7 -6" fill="none" stroke="#6b4630" stroke-width="2.4" stroke-linecap="round"/></g>'),
+    spot('ladder', 200, 150, 2, 'the ladder lost a rung',
+      '<g transform="translate(200 152)"><path d="M-12 26 L-6 -26 M12 26 L6 -26" stroke="#8a5a3b" stroke-width="4.4" stroke-linecap="round"/><path d="M-10 14 h20 M-8 2 h16 M-7 -10 h14 M-6 -21 h12" stroke="#a9713f" stroke-width="4" stroke-linecap="round"/></g>',
+      '<g transform="translate(200 152)"><path d="M-12 26 L-6 -26 M12 26 L6 -26" stroke="#8a5a3b" stroke-width="4.4" stroke-linecap="round"/><path d="M-10 14 h20 M-7 -10 h14 M-6 -21 h12" stroke="#a9713f" stroke-width="4" stroke-linecap="round"/></g>'),
+    spot('beehive', 330, 150, 1, 'a beehive vanished',
+      '<g transform="translate(330 148)"><path d="M0 -26 v8" stroke="#6b4630" stroke-width="3"/><path d="M-13 -18 h26 M-15 -8 h30 M-13 2 h26 M-9 12 h18" stroke="#d9a441" stroke-width="7" stroke-linecap="round"/><circle cx="0" cy="4" r="2.6" fill="#6b4630"/></g>',
+      '<path d="M318 158 q12 -5 24 0" fill="none" stroke="#7a4a3a" stroke-width="2.4" stroke-linecap="round"/>'),
+    spot('crate', 70, 240, 1, 'a crate lost an apple',
+      '<g transform="translate(70 244)"><rect x="-26" y="-2" width="52" height="20" fill="#b07a45"/><path d="M-26 6 h52" stroke="#8a5a3b" stroke-width="3"/><circle cx="-14" cy="-8" r="7" fill="#d64545"/><circle cx="0" cy="-10" r="7" fill="#e4572e"/><circle cx="14" cy="-8" r="7" fill="#c93b3b"/></g>',
+      '<g transform="translate(70 244)"><rect x="-26" y="-2" width="52" height="20" fill="#b07a45"/><path d="M-26 6 h52" stroke="#8a5a3b" stroke-width="3"/><circle cx="-14" cy="-8" r="7" fill="#d64545"/><circle cx="14" cy="-8" r="7" fill="#c93b3b"/></g>'),
+    spot('basket', 200, 240, 2, 'the basket tipped over',
+      '<g transform="translate(200 246)"><path d="M-16 -8 L16 -8 L11 16 L-11 16 Z" fill="#c9a86a"/><path d="M-14 2 h28 M-13 9 h26" stroke="#a98a52" stroke-width="2.8"/><circle cx="-7" cy="-12" r="6" fill="#d64545"/><circle cx="6" cy="-13" r="6" fill="#e4572e"/></g>',
+      '<g transform="translate(200 250) rotate(64)"><path d="M-16 -8 L16 -8 L11 16 L-11 16 Z" fill="#c9a86a"/><path d="M-14 2 h28 M-13 9 h26" stroke="#a98a52" stroke-width="2.8"/></g><circle cx="224" cy="256" r="6" fill="#d64545"/><circle cx="236" cy="260" r="6" fill="#e4572e"/>'),
+    spot('leafpile', 330, 240, 3, 'a leaf pile shrank',
+      '<g transform="translate(330 248)"><ellipse cx="0" cy="8" rx="30" ry="9" fill="#c9762e"/><ellipse cx="-8" cy="1" rx="20" ry="8" fill="#d98a3a"/><ellipse cx="6" cy="-5" rx="13" ry="6.4" fill="#e0a458"/><circle cx="-14" cy="-2" r="3" fill="#c93b3b"/></g>',
+      '<g transform="translate(330 248)"><ellipse cx="0" cy="9" rx="20" ry="6.4" fill="#c9762e"/><ellipse cx="-4" cy="4" rx="12" ry="5" fill="#d98a3a"/></g>'),
+  ],
+};
+
+const ROOFTOPS = {
+  key: 'rooftops',
+  title: 'City Rooftops',
+  tagline: 'Antennas, pigeons and laundry day.',
+  sky: ['#2c3e63', '#e8836b'],
+  backdrop: [
+    '<rect x="0" y="196" width="400" height="104" fill="#3a3a55"/>',
+    '<rect x="8" y="150" width="84" height="80" fill="#4a4a66"/><rect x="150" y="140" width="100" height="90" fill="#43435e"/><rect x="300" y="156" width="92" height="74" fill="#4a4a66"/>',
+    '<rect x="20" y="168" width="12" height="14" fill="#ffd166"/><rect x="48" y="168" width="12" height="14" fill="#2c3e63"/><rect x="20" y="196" width="12" height="14" fill="#2c3e63"/>',
+    '<rect x="166" y="160" width="12" height="14" fill="#ffd166"/><rect x="192" y="160" width="12" height="14" fill="#ffd166"/><rect x="166" y="188" width="12" height="14" fill="#2c3e63"/><rect x="218" y="188" width="12" height="14" fill="#ffd166"/>',
+    '<rect x="316" y="174" width="12" height="14" fill="#2c3e63"/><rect x="344" y="174" width="12" height="14" fill="#ffd166"/>',
+    '<path d="M0 118 Q200 140 400 112" fill="none" stroke="#22304a" stroke-width="2.2"/>',
+    '<path d="M0 238 Q200 224 400 236" fill="none" stroke="#22304a" stroke-width="2.6"/>',
+    '<rect x="24" y="124" width="20" height="28" fill="#5a5a74"/><rect x="356" y="128" width="20" height="28" fill="#5a5a74"/>',
+    '<circle cx="120" cy="30" r="1.8" fill="#ffe9a8"/><circle cx="270" cy="22" r="1.8" fill="#ffe9a8"/><circle cx="380" cy="44" r="1.6" fill="#ffe9a8"/>',
+    '<ellipse cx="120" cy="284" rx="20" ry="5" fill="#2c2c44"/><ellipse cx="290" cy="286" rx="22" ry="5" fill="#2c2c44"/>',
+  ].join(''),
+  spots: [
+    spot('rooflight', 70, 60, 1, 'a rooftop light went out',
+      '<g transform="translate(70 60)"><path d="M-26 -14 Q0 -4 26 -14" fill="none" stroke="#22304a" stroke-width="2.2"/><circle cx="-18" cy="-8" r="4.6" fill="#ffd166"/><circle cx="0" cy="-4" r="4.6" fill="#ffd166"/><circle cx="18" cy="-8" r="4.6" fill="#ffd166"/></g>',
+      '<g transform="translate(70 60)"><path d="M-26 -14 Q0 -4 26 -14" fill="none" stroke="#22304a" stroke-width="2.2"/><circle cx="-18" cy="-8" r="4.6" fill="#ffd166"/><circle cx="0" cy="-4" r="4.6" fill="#5a6a80"/><circle cx="18" cy="-8" r="4.6" fill="#ffd166"/></g>'),
+    spot('antenna', 200, 60, 1, 'the antenna lost a bar',
+      '<g transform="translate(200 62)"><line x1="0" y1="24" x2="0" y2="-24" stroke="#c9d4e2" stroke-width="3"/><path d="M-16 -18 h32 M-12 -8 h24 M-8 2 h16" stroke="#c9d4e2" stroke-width="2.8" stroke-linecap="round"/><circle cx="0" cy="-27" r="3" fill="#d64545"/></g>',
+      '<g transform="translate(200 62)"><line x1="0" y1="24" x2="0" y2="-24" stroke="#c9d4e2" stroke-width="3"/><path d="M-16 -18 h32 M-8 2 h16" stroke="#c9d4e2" stroke-width="2.8" stroke-linecap="round"/><circle cx="0" cy="-27" r="3" fill="#d64545"/></g>'),
+    spot('wirepigeon', 330, 60, 3, 'a pigeon left the wire',
+      '<g transform="translate(330 62)"><ellipse cx="-18" cy="-4" rx="8" ry="5.4" fill="#8fa3b8"/><circle cx="-11" cy="-8" r="3.2" fill="#7a8ea8"/><ellipse cx="0" cy="-2" rx="8" ry="5.4" fill="#a8bdd0"/><circle cx="7" cy="-6" r="3.2" fill="#8fa3b8"/><ellipse cx="18" cy="-5" rx="8" ry="5.4" fill="#8fa3b8"/><circle cx="25" cy="-9" r="3.2" fill="#7a8ea8"/></g>',
+      '<g transform="translate(330 62)"><ellipse cx="-18" cy="-4" rx="8" ry="5.4" fill="#8fa3b8"/><circle cx="-11" cy="-8" r="3.2" fill="#7a8ea8"/><ellipse cx="18" cy="-5" rx="8" ry="5.4" fill="#8fa3b8"/><circle cx="25" cy="-9" r="3.2" fill="#7a8ea8"/></g>'),
+    spot('darkwindow', 70, 150, 1, 'a window went dark',
+      '<rect x="58" y="138" width="24" height="26" fill="#ffd166"/><path d="M58 151 h24 M70 138 v26" stroke="#4a4a66" stroke-width="2.4"/>',
+      '<rect x="58" y="138" width="24" height="26" fill="#2c3e63"/><path d="M58 151 h24 M70 138 v26" stroke="#4a4a66" stroke-width="2.4"/>'),
+    spot('watertower', 200, 150, 1, 'the water tower changed color',
+      '<g transform="translate(200 152)"><path d="M-14 26 L-8 2 M14 26 L8 2" stroke="#22304a" stroke-width="3.4"/><rect x="-20" y="-22" width="40" height="26" rx="5" fill="#b5542d"/><path d="M-22 -22 L0 -34 L22 -22 Z" fill="#8a3d1f"/></g>',
+      '<g transform="translate(200 152)"><path d="M-14 26 L-8 2 M14 26 L8 2" stroke="#22304a" stroke-width="3.4"/><rect x="-20" y="-22" width="40" height="26" rx="5" fill="#177e89"/><path d="M-22 -22 L0 -34 L22 -22 Z" fill="#0f5f68"/></g>'),
+    spot('shirt', 330, 150, 2, 'a shirt changed color',
+      '<g transform="translate(330 150)"><path d="M-26 -16 Q0 -8 26 -16" fill="none" stroke="#22304a" stroke-width="2.2"/><path d="M-8 -12 L8 -12 L13 -4 L8 -2 L8 12 L-8 12 L-8 -2 L-13 -4 Z" fill="#f7f3ea"/><path d="M-8 -2 h16" stroke="#e4572e" stroke-width="3"/></g>',
+      '<g transform="translate(330 150)"><path d="M-26 -16 Q0 -8 26 -16" fill="none" stroke="#22304a" stroke-width="2.2"/><path d="M-8 -12 L8 -12 L13 -4 L8 -2 L8 12 L-8 12 L-8 -2 L-13 -4 Z" fill="#2e6fd8"/><path d="M-8 -2 h16" stroke="#ffd166" stroke-width="3"/></g>'),
+    spot('roofcat', 70, 240, 2, 'the cat shifted along the roof',
+      '<g transform="translate(62 242)"><ellipse cx="0" cy="4" rx="13" ry="7.6" fill="#e8d5b5"/><circle cx="11" cy="-3" r="7" fill="#e8d5b5"/><path d="M6 -8 L8 -13 L11 -8 Z M12 -8 L16 -13 L17 -7 Z" fill="#e8d5b5"/><circle cx="9" cy="-4" r="1.3" fill="#22304a"/><circle cx="14" cy="-4" r="1.3" fill="#22304a"/><path d="M-12 6 Q-22 0 -19 -9" fill="none" stroke="#e8d5b5" stroke-width="4" stroke-linecap="round"/></g>',
+      '<g transform="translate(82 242)"><ellipse cx="0" cy="4" rx="13" ry="7.6" fill="#e8d5b5"/><circle cx="11" cy="-3" r="7" fill="#e8d5b5"/><path d="M6 -8 L8 -13 L11 -8 Z M12 -8 L16 -13 L17 -7 Z" fill="#e8d5b5"/><circle cx="9" cy="-4" r="1.3" fill="#22304a"/><circle cx="14" cy="-4" r="1.3" fill="#22304a"/><path d="M-12 6 Q-22 0 -19 -9" fill="none" stroke="#e8d5b5" stroke-width="4" stroke-linecap="round"/></g>'),
+    spot('plantpot', 200, 240, 1, 'a plant pot vanished',
+      '<g transform="translate(200 246)"><path d="M-11 -2 L11 -2 L8 16 L-8 16 Z" fill="#b5542d"/><rect x="-13" y="-7" width="26" height="6" rx="2" fill="#8a3d1f"/><path d="M0 -7 Q-8 -20 -14 -22 M0 -7 Q0 -22 4 -26 M0 -7 Q9 -18 15 -19" fill="none" stroke="#2a9d5c" stroke-width="3.6" stroke-linecap="round"/></g>',
+      '<ellipse cx="200" cy="260" rx="13" ry="3.2" fill="#2c2c44"/>'),
+    spot('neon', 330, 240, 3, 'the neon sign lost a glow dot',
+      '<g transform="translate(330 242)"><rect x="-26" y="-14" width="52" height="26" rx="6" fill="#22304a"/><circle cx="-16" cy="-1" r="4" fill="#ef7aa5"/><circle cx="-5" cy="-1" r="4" fill="#ffd166"/><circle cx="6" cy="-1" r="4" fill="#57b7cf"/><circle cx="17" cy="-1" r="4" fill="#ef7aa5"/></g>',
+      '<g transform="translate(330 242)"><rect x="-26" y="-14" width="52" height="26" rx="6" fill="#22304a"/><circle cx="-16" cy="-1" r="4" fill="#ef7aa5"/><circle cx="-5" cy="-1" r="4" fill="#ffd166"/><circle cx="17" cy="-1" r="4" fill="#ef7aa5"/></g>'),
+  ],
+};
+
+export const SCENE_LIST = [HARBOR, FOREST, MARKET, AQUARIUM, SNOW, DESERT, ORCHARD, ROOFTOPS];
 
 export function sceneByKey(key) {
   return SCENE_LIST.find((scene) => scene.key === key) || SCENE_LIST[0];
